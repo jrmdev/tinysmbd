@@ -1,0 +1,9 @@
+# Start locally and deliberately choose what to export.
+listen = "127.0.0.1:445"
+auth = false
+allow_remote_guest = false
+# For the systemd unit and authenticated mode:
+credentials = "/var/lib/tinysmbd/users"
+
+[shares]
+drop = "/srv/tinysmbd/drop"

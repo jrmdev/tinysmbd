@@ -1,0 +1,8 @@
+# Loopback-only by default. Replace or uncomment a fully qualified share path.
+listen = "127.0.0.1:4445"
+auth = false
+allow_remote_guest = false
+
+[shares]
+# drop = "/absolute/path/to/smb-drop"
+# drop = 'C:\Users\you\smb-drop'
