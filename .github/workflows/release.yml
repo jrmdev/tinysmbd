@@ -24,19 +24,19 @@ jobs:
           - runner: macos-15
             target: aarch64-apple-darwin
             platform: macos-arm64
-    runs-on: ${ matrix.runner }}
+    runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@1.96.0
         with:
-          targets: ${ matrix.target }}
+          targets: ${{ matrix.target }}
           components: rustfmt, clippy
       - run: cargo fmt --check
-      - run: cargo clippy --locked --all-targets --target ${ matrix.target }} -- -D warnings
-      - run: cargo test --locked --all-targets --target ${ matrix.target }}
-      - run: cargo build --locked --release --target ${ matrix.target }}
+      - run: cargo clippy --locked --all-targets --target ${{ matrix.target }} -- -D warnings
+      - run: cargo test --locked --all-targets --target ${{ matrix.target }}
+      - run: cargo build --locked --release --target ${{ matrix.target }}
         env:
           CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS: -C target-cpu=x86-64
           CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: -C target-feature=+crt-static
@@ -45,11 +45,11 @@ jobs:
           python-version: '3.12'
       - name: Smoke-test server and package ZIP
         env:
-          RELEASE_TAG: ${ github.ref_type == 'tag' && github.ref_name || '' }}
-        run: python .github/scripts/package-release.py ${ matrix.target }} ${ matrix.platform }}
+          RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: python .github/scripts/package-release.py ${{ matrix.target }} ${{ matrix.platform }}
       - uses: actions/upload-artifact@v4
         with:
-          name: tinysmbd-${ matrix.platform }}
+          name: tinysmbd-${{ matrix.platform }}
           path: release-files/*.zip
           if-no-files-found: error
           compression-level: 0
@@ -69,9 +69,9 @@ jobs:
       - name: Verify assets and publish
         shell: bash
         env:
-          GH_TOKEN: ${ github.token }}
-          GH_REPO: ${ github.repository }}
-          TAG: ${ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
         run: |
           set -euo pipefail
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
